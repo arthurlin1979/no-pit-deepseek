@@ -82,3 +82,19 @@ MIT，見 [LICENSE](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD
 - 來源層幫助選擇驗證方法，不表示每條都是上游缺陷。
 - 沒有重跑全部 live 流程，歷史搜尋鏈未完整保留。
 - 新問題先歸類再補來源；不要因相似錯誤碼套用過去根因。
+
+## no-pit-deepseek 合約 v1–v1.6（2026-12-11 上線驗證，5092 Maya-S 1.2.11＋524288）
+
+針對 100 題（no-pit-llm-test-100）raw 測出的協議稅，逐版加規則，用 apply 腳本注入 `serve/ds41_encoding.py`（anchor：effort 行＋render_tools 接合處），check 腳本四項驗收：
+
+| 版 | 新增 | 驗證 |
+|---|---|---|
+| v1 | verbatim／check-before-act／JSON-only／no-markdown／tool 一次一調 | dry-run；V2-Q022 翻紅 |
+| v1.1 | verbatim 反例（`S1` 不准包成 `文件[S1]版本`）、pending 語義（continued 仍算 pending） | 7 錯重打翻 4（含 EXT-021／036）；v0.1 ability 89／89 |
+| v1.2 | whitespace-exact、recompute once、call checklist、code 完整 | FMT-002、R3T-02 翻紅 |
+| v1.3 | 參數逐字逐值、N 次讀數指名 | HTOL-010 翻紅 |
+| v1.4 | plan-first、request 原文優先、顯式重複例外 | R5T-05（五連調）翻紅 |
+| v1.5 | 答案看題目不看信封、Nth-reading 指名 | R8T-06 翻紅 |
+| v1.6 | 重複讀數先編號再挑（R8T-01 未翻，模型位置感缺失，列為已知限制） | dry-run；R8T-01 仍挂 |
+
+戰績：v0.1 raw 83→102／105（剩 EXT-048 flaky、R8T-01 已知限制、V2-Q022 採樣抖）；v1.2 raw 52→64／100。剩：圖片 3 題（vision 解析度天花板）、tool 深水（R4T 系、R3L、R2L）、code R2C-01／R9C-02。

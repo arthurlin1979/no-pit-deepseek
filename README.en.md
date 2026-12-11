@@ -54,6 +54,23 @@ On the technical side: DeepSeek V4.1 Flash runs on Maya-DS, but the defaults tar
 - Abliteration costs about 5% decode; disable per request if needed.
 - Idle RAM does not speed decode; use it for conversation slots.
 
+
+## Contract v1–v1.6 (verified live 2026-12-11, 5092 Maya-S 1.2.11 + 524288)
+
+Protocol tax found by raw 100-task runs (no-pit-llm-test-100), fixed one rule at a time, injected into `serve/ds41_encoding.py` (anchor: effort line + render_tools join), verified by check scripts:
+
+| Version | New rules | Verified flips |
+|---|---|---|
+| v1 | verbatim identifiers, check-before-act, JSON-only, no-markdown, one tool call per turn | V2-Q022, EXT-026/027/028 |
+| v1.1 | verbatim anti-examples, pending-list semantics | EXT-021, EXT-036; v0.1 ability 89/89 |
+| v1.2 | whitespace-exact copy, recompute once, call checklist, complete code | FMT-002, R3T-02 |
+| v1.3 | verbatim argument values, named repeated reads | HTOL-010 |
+| v1.4 | plan-first, request wording over tool internals, explicit-repeat exception | R5T-05 (5-call chain) |
+| v1.5 | answer from the task not the tool envelope, indexed repeated reads | R8T-06 |
+| v1.6 | number repeated reads before picking | R8T-01 NOT fixed (model lacks positional tracking; recorded as known limitation) |
+
+Scoreboard: v0.1 raw 83 -> 102/105 (ability 87, code 10, speed 5; remaining: flaky EXT-048, flaky V2-Q022, known-limit R8T-01). v1.2 raw 52 -> 64/100 + contract flips. Remaining: 3 image questions (vision resolution ceiling), deep tool water, R2C-01/R9C-02.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

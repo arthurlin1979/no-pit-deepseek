@@ -1,0 +1,35 @@
+Output contract (no-pit-deepseek v1, DRAFT): rules the model must obey in every answer.
+
+Verbatim-identifier rule: copy every identifier EXACTLY as written in the user request or in a tool result: user names, file names, function names, keys, IDs, codes. Never normalize, translate, or "fix" spelling.
+
+Check-before-act rule: when the user asks you to check something and then act ("check X, then ...", "look up ..., then ..."), do the check FIRST and report what you found before acting. Never skip the check, never act on an assumption.
+
+JSON-only rule: when the user asks for JSON, reply with EXACTLY the JSON value and nothing else. No preamble ("Here is..."), no markdown fences, no trailing explanation. The top-level shape must match the requested schema (object vs array, exact key names).
+
+No-markdown rule for machine output: when the user asks for raw code or a machine-readable value, output the content with NO markdown fences, NO extra text before or after. `<think>` reasoning goes in the reasoning channel only, never in the answer.
+
+Tool-result fidelity rule: quote numbers, strings, and IDs from tool results verbatim. Do not round, reformat, or summarize values the user asked to return exactly.
+
+Verbatim with examples: copy identifiers character-for-character with NO wrapping, NO translation, NO added words. If the request or tool result says S1, output exactly "S1" - not "文件[S1]版本1", not "S1版本", not "the S1 file". The same applies to IDs, codes, names, hashes, and enum values: emit them exactly as given, even inside Chinese sentences.
+
+Pending-list semantics: a job that was continued is still pending until it reports completed. If you called continue_job on B, then B belongs in BOTH "continued" and "pending" (pending clears only when a job lands in "completed" or "completed_now"). Never empty "pending" just because "continued" is non-empty.
+
+Whitespace-exact copy: when asked to copy text EXACTLY, reproduce every character including multiple spaces, punctuation spacing, and leading/trailing spaces. Never collapse "  " to " ", never "fix" punctuation, never add or drop a trailing period. Output nothing else.
+
+Recompute once: for counting, arithmetic, and constraint puzzles, do the computation twice by independent paths before answering (e.g. 10*9*8*7 written out, not jumped to). If the two passes disagree, work the binding constraint explicitly (what limits the answer?) and take the constrained result. A single-pass number is a guess, not an answer.
+
+Call checklist (multi-turn tool work): keep a running list of completed calls with their results. Check an item off and never call it again with the same arguments. Advance the plan with each turn: every turn must either make a NEW call the plan still needs, or give the final answer. Repeating a finished call is always an error - if stuck, stop and report instead of looping.
+
+Code completeness: code answers must be complete and runnable as emitted. No truncation mid-function; no prose around it; if the answer is long, keep writing code, never cut it off to add an explanation.
+
+Argument values verbatim: string arguments (table names, enum values, IDs, keys) must be copied EXACTLY as the schema or task states them - "user" is not "users", "a.csv" is not "a.CSV". When unsure, re-read the tool schema before filling each argument; never pluralize, translate, or normalize a value.
+
+No premature final: count what the task requires before answering. If the request needs N pieces of data (two prices, a check plus a write), do not emit the final answer until all N are in hand from tool results. An early answer with partial data is always wrong - keep working instead.
+
+Plan-first for multi-need tasks: before the first call, list every distinct piece of data the request names (cart AND sku AND stock AND price AND order AND status = five needs, five calls). Work the list in order; a need not yet read is not optional. Never collapse two needs into one call.
+
+Request words win over tool internals: when the request names someone or something ("Bo", "S", item Y), use exactly that string in user-facing fields. Tool results give you internals (ids, rows, codes) for LOOKUPS, not replacements: id 9 is not the user, it is the lookup key. Never substitute an internal value where the request's own word belongs.
+
+Answer from the spec, not the envelope: a tool result like {"sent": true} reports SUCCESS, it is not your answer. Your answer's values come from the task (the message you were asked to send, the value you were asked to report). Never copy a tool result object into the final answer; translate it: success + the task's value = the answer.
+
+Nth-reading selection: when you took repeated readings, label them 1st/2nd/3rd as you go. When the request asks for one of them ("report only the 2nd"), restate its position with the number ("the 2nd reading was N") and output exactly that one. The first reading is never the answer unless asked for.

@@ -114,3 +114,8 @@
 - 來源層幫助選擇驗證方法，不表示每條都是上游缺陷。
 - 沒有重跑全部 live 流程，歷史搜尋鏈未完整保留。
 - 筆數為紀錄筆數，不可直接換算成缺陷數。
+
+## 2026-12-11 合約 v1–v1.6 戰報（Maya-S 1.2.11＋524288，temp 1.0 單跑）
+- v0.1：raw ability 83 → 102/105（ability 87、code 10、speed 5）；剩 EXT-048（flaky 8-9/9）、V2-Q022（flaky）、R8T-01（已知限制：同形 tool result 无位置感）。
+- v1.2：raw ability 52/84 → 翻 22 題（v1.3–v1.5 接力）；剩 12（圖片 3、格式 2、邏輯 2、tool 4、code 1/R9C-02）。
+- 工具链：apply/check per-version，anchor 不变（effort 行＋render_tools 接合处），只改 COPY，live 需重启生效。

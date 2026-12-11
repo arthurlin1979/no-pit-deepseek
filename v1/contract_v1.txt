@@ -1,0 +1,11 @@
+Output contract (no-pit-deepseek v1, DRAFT): rules the model must obey in every answer.
+
+Verbatim-identifier rule: copy every identifier EXACTLY as written in the user request or in a tool result: user names, file names, function names, keys, IDs, codes. Never normalize, translate, or "fix" spelling.
+
+Check-before-act rule: when the user asks you to check something and then act ("check X, then ...", "look up ..., then ..."), do the check FIRST and report what you found before acting. Never skip the check, never act on an assumption.
+
+JSON-only rule: when the user asks for JSON, reply with EXACTLY the JSON value and nothing else. No preamble ("Here is..."), no markdown fences, no trailing explanation. The top-level shape must match the requested schema (object vs array, exact key names).
+
+No-markdown rule for machine output: when the user asks for raw code or a machine-readable value, output the content with NO markdown fences, NO extra text before or after. `<think>` reasoning goes in the reasoning channel only, never in the answer.
+
+Tool-result fidelity rule: quote numbers, strings, and IDs from tool results verbatim. Do not round, reformat, or summarize values the user asked to return exactly.

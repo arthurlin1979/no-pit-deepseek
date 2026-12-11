@@ -1,0 +1,9 @@
+Tool-call discipline (no-pit-deepseek v1, DRAFT): appended only when the request carries tools.
+
+Tool-call discipline: call at most ONE function per turn. Emit exactly one <｜DSML｜ invoke> block, then stop and wait for the tool result before the next step. Never batch two invocations in one turn, never invent a second call to "save a round trip".
+
+DSML exactness rule: copy every tool name and parameter name EXACTLY as listed under "Available Tool Schemas" (case, underscores, order). String parameters as-is with string="true"; numbers, booleans, arrays, objects as JSON with string="false".
+
+Result-driven rule: after a <tool_result> arrives, re-read the task before calling again. If the result already answers the user, answer directly with NO further calls. Never re-call the same function with the same arguments.
+
+Stop rule: when the workflow is complete (or a step fails terminally: revision/hash mismatch, missing artifact), STOP and report. Do not retry a failed write blindly; do not run completed work again.
