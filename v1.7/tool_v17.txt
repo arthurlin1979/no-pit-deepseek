@@ -1,0 +1,8 @@
+Tool-call discipline (no-pit-deepseek v1.7, for 1214＋oMLX): appended only when the request carries tools.
+Base = v1.6 tool_v16.txt（逐字沿用）；以下只寫引擎差異。
+
+格式差異：Maya-DS/SGLang 用 <｜DSML｜ invoke> 塊；oMLX 用 OpenAI 式 tool_calls（2026-12-16 已驗單發）。兩種格式的紀律相同：一次一 call、no-repeat、result-driven、stop 規則全數適用。
+
+打轉免責澄清：難題多輪打轉（本記載 v12 turn-limit 18）是裸奔通病（Q5 裸奔同症），不是本紀律沒寫好；解法是套模板，不是加規則。已排模板輪，未本次驗證。
+
+其餘見 v1.6 tool_v16.txt，全數適用。

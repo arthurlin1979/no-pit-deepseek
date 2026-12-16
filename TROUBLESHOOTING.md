@@ -1,6 +1,6 @@
 # TROUBLESHOOTING — 症狀入口
 
-核對日期：2026-11-26
+核對日期：2026-11-26（v1.7 增補 2026-12-16）
 
 - JSON 包 code fence、有前言 → 查 DS-004、DS-006 → 解法見 `catalogue/records.md DR-04、DR-06`。
 - 一次回兩個 tool_call，被判 turn-limit → 查 DS-005 → `DR-05`。
@@ -8,6 +8,8 @@
 - 同 prompt 重送還是慢 → 查 DS-008 → `DR-08`（改 A→B→A 測法）。
 - 更新後參數消失 → 查 DS-014 → 跑 `v1.1.80/reapply.sh`。
 - 速度數字對不上 → 查 DS-013 → 以引擎 timings 為準。
+- oQh 模型載入報版本不支援 → 查 DS-016 → 重啟 oMLX server 再載。
+- 改了設定重啟後消失 → 查 DS-017 → 走 admin PUT＋三處備份。
 
 ## 使用限制
 

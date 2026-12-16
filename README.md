@@ -34,6 +34,9 @@
 - [範例設定](v1.1.80/maya-ds4.example.json)：去識別化的設定範本。
 - [補丁](v1.1.80/patches/)：輸出契約與 run script 補丁。
 - [重套工具](v1.1.80/reapply.sh)：更新後一鍵重套。
+- [v1.7 版自述](v1.7/RELEASE.md)：1214＋oMLX 增補的故事。
+- [v1.7 oMLX 設定範本](v1.7/omlx/ds1214-oq25h-settings.example.json)：去識別化的設定範本（無密鑰）。
+- [v1.7 oMLX 工具](v1.7/omlx/)：套用與檢查腳本＋QUICKSTART。
 
 ## 最小操作方式
 
@@ -73,8 +76,8 @@ MIT，見 [LICENSE](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD
 
 ## 範圍與維護
 
-- 歷史記載，未重跑全部流程驗證；僅保證 v1.1.80 在當時環境的行為。
-- 不屬於本包的東西：其他引擎的安裝與切換操作、私人對話紀錄、家目錄絕對路徑。
+- 歷史記載，未重跑全部流程驗證；僅保證 v1.1.80 在當時環境的行為，v1.7 保證 2026-12-16 Mac Studio 512G＋oMLX 0.8.6rc2 的記載行為。
+- 不屬於本包的東西：私人對話紀錄、家目錄絕對路徑；v1.7 起含 oMLX 1214 增補（Maya-DS 以外第一個收錄的引擎，由維護者決定放寬）。
 - 同系列互連：[no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) ／ [no-pit-glm](https://github.com/arthurlin1979/no-pit-glm) ／ [no-pit-google-workspace](https://github.com/arthurlin1979/no-pit-google-workspace)。
 
 ## 使用限制

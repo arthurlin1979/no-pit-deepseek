@@ -8,6 +8,7 @@
 - 本次官方佐證：[mw00/project-maya](https://github.com/mw00/project-maya) releases（v1.1.80）、docs（MEMORY／SETTINGS／SETUP）、issue #299、#763、#1089、#1206／#1207。
 - 新增上游補充：Hugging Face [peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF)（rev `c33d87b8`）、Unsloth Dynamic 3.1、DeepSeek 官方 JSON 提醒。
 - 背景回報：zephel01 實測、Strata issue #4163、#5589（僅連結，不宣稱採用修法）。
+- v1.7 新增上游：oMLX [jundot/omlx](https://github.com/jundot/omlx)（0.8.6rc2，2026-12-13）、Jundot [DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp](https://huggingface.co/Jundot/DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp)（422G；commit hash 未記，僅 repo id）、Unsloth [1214 本地文檔](https://unsloth.ai/docs/models/deepseek-v4.1-flash)（用途強度：通用補充＋安裝參考，不宣稱已測完其 GGUF）。
 
 ## 本機報告（Maya-DS 範圍內）
 
@@ -19,12 +20,19 @@
 - `2026-11-26-5092-maya-speed-and-5090-strata-crash.md`（只取 Maya 實速段）
 - `2026-11-26-mac-maya-5092-client-onboarding.md`（只取 provider 命名段）
 
+## 本機報告（v1.7 oMLX 1214 範圍內）
+
+- `2026-12-16-ds1214-oq25h-tuning.md`（參數＋速度＋oQh v2 重啟事件）
+- `2026-12-16-ds1214-100test-baseline.md`（v01 99/105、v12 66/100 裸奔基線）
+- `2026-12-16-mac-1214-asr-ocr-vl.md`（Mac 模型群＋傳圖鏈路，1214 段）
+
 未收錄：切換至其他引擎的操作報告（依要求排除）。
 
 ## 版本
 
 - Maya `v1.1.80`（commit `1d0f8c5`），設定範本見 `v1.1.80/`。
 - 模型 `DeepSeek-V4.1-Flash-1017-GGUF` Maya-S。
+- oMLX `0.8.6rc2`（2026-12-13），模型 `Jundot/DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp`（422G；設定範本見 `v1.7/`）。
 
 ## 證據邊界
 

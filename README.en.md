@@ -37,6 +37,8 @@ On the technical side: DeepSeek V4.1 Flash runs on Maya-DS, but the defaults tar
 - [Sources](SOURCES.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 - [v1.1.80 notes](v1.1.80/RELEASE.en.md)
+- [v1.7 notes (1214＋oMLX addendum)](v1.7/RELEASE.md)
+- [v1.7 oMLX settings template](v1.7/omlx/ds1214-oq25h-settings.example.json)
 
 ## Core table
 
@@ -77,8 +79,8 @@ MIT, see [LICENSE](LICENSE).
 
 ## Scope
 
-- Historical record; not a live guarantee.
-- Out of scope: other engines, private logs, absolute home paths.
+- Historical record; not a live guarantee. v1.7 adds the 1214＋oMLX addendum (2026-12-16).
+- Out of scope: private logs, absolute home paths; v1.7 is the first non-Maya engine admitted, by maintainer decision.
 - Siblings: [no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) / [no-pit-glm](https://github.com/arthurlin1979/no-pit-glm) / [no-pit-google-workspace](https://github.com/arthurlin1979/no-pit-google-workspace).
 
 ## Limits

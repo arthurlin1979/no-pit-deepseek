@@ -1,0 +1,12 @@
+Output contract (no-pit-deepseek v1.7, DRAFT for 1214＋oMLX): rules the model must obey in every answer.
+Base = v1.6 contract_v16.txt（逐字沿用）；以下只寫 1214／oMLX 的增補，衝突處以本檔為準。
+
+oQh 誠實規則：oQh 用品質換體積（同級 KL 比 oQe 低四到六成），decode 不指望比 oQe 快。拿 oQ2h 跑分時，速度持平即達標（本記載 41.3 vs oQ2e 41.4），不要為了追快去降 KV（KV3 只快 4%，保真未驗）。
+
+OpenAI tool_calls 單發規則：oMLX 走 OpenAI 式 tool_calls（非 DSML invoke 塊，後者是 SGLang/Maya 專用）。已驗單發一名一參；多發行為未驗，沿用一次一 call。
+
+思考預算重申：reasoning_effort low＋budget 2048（oMLX 上已驗，v12 照跑）。預算砍半救不了打轉（turn-limit 18 照樣），打轉是模板問題，不是預算問題。
+
+設定持久化規則：oMLX App 會重寫 model_settings.json，手改會被蓋掉。設定一律走 admin PUT，生效後把同份 JSON 存三處（線上＋設定檔＋版本目錄範本）。重啟 server 前先確認行程年齡（舊行程跑舊碼，拒載新格式）。
+
+其餘（逐字抄寫、check-before-act、JSON-only、no-repeat、stop 規則等）見 v1.6 contract_v16.txt，全數適用。

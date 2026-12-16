@@ -1,6 +1,6 @@
 # PITFALLS — DeepSeek ＋ Maya-DS 速查表
 
-核對日期：2026-11-26
+核對日期：2026-11-26（v1.7 增補 2026-12-16：DS-016 起為 1214＋oMLX）
 
 ID 統一 `DS-xxx`。本表只作入口，深度在 `catalogue/records.md`。
 
@@ -21,6 +21,11 @@ ID 統一 `DS-xxx`。本表只作入口，深度在 `catalogue/records.md`。
 | DS-013 | 速度算法；本專案 | client 首 token 法 | 會把思考時間排除，數字虛高；以引擎 `timings` 與 request 行為準。驗：兩邊對齊 `#144 56.7` |
 | DS-014 | 更新洗設定；上游 issue #1089 | setup 會保留自訂 | 會掉未知鍵；用 `reapply.sh`＋`restore-config.py` 重套。驗：重跑後 `git diff` 為空 |
 | DS-015 | whoami 驗證；本專案 | v1 回 Invalid 即 token 壞 | fine-grained token 要用 whoami-v2 驗。驗：`arthurlin1979／fineGrained` |
+ | DS-016 | oQh 版本；oMLX＋本專案 | 下載完就能載 | 舊 server 行程跑舊碼，拒載 oQh v2；先重啟 server 再載。驗：新行程＋load 成功 |
+| DS-017 | 設定持久化；oMLX App＋本專案 | 手改設定檔就生效 | App 會重寫 model_settings.json；走 admin PUT＋三處備份。驗：PUT 回顯＋重啟仍在 |
+| DS-018 | KV 位元；社群＋本專案 | 越低越快就好 | 榜上清一色 KV4（3 只快 4%，保真未驗）。驗：v12 同分再定 |
+| DS-019 | 難題打轉；本專案 | 模型笨 | 裸奔通病（Q5 裸奔同症 20）；套模板解，非加規則。驗：v12 turn-limit 18→模板輪 |
+| DS-020 | 原生下載註冊；oMLX＋本專案 | 土炮 hf 下完直接能用 | server 認不得新目錄；走原生 hf/download 任務秒驗收＋註冊。驗：models 表出現 |
 
 ## 使用限制
 
