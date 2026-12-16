@@ -144,6 +144,13 @@
 - 處理方式：走原生 hf/download 任務（同目錄續傳），秒驗收＋自動註冊進 models 表。
 - 驗證與界線：本次 live 驗證（421.9G 100%＋表出現）。
 
+### DR-21 oMLX deepseek_v41 模板在 Python encoder
+
+- 類型：內部參數與契約。
+- 紀錄重點：2026-12-16，`deepseek_v41` 的 `Processor` 蓋掉 tokenizer 的 `apply_chat_template`，不吃 `chat_template.jinja`；模板本體是 App bundle 的 `patches/deepseek_v41/encoding.py`。假 Jinja marker 實驗：marker 沒進 oMLX prompt。
+- 處理方式：`apply_v17_omlx_encoding.py` patch `encoding.py`（基本合約；有 tools 才加工具紀律）＋`processing.py`（一律 leading system message），腳本與 SOP 見 `v1.7/omlx/README.md`；改前備份 `*.pre-v17.bak`，重啟 server 生效。
+- 驗證與界線：本次 live 驗證（prompt 層無工具／有工具兩路＋聊天／工具呼叫／JSON-only／embedding 冒煙）；oMLX App 更新會覆蓋，需重跑 apply（手動，未做自動監看）；套合約後 100 卷重跑未做。
+
 ## 使用限制
 
 - 來源層幫助選擇驗證方法，不表示每條都是上游缺陷。

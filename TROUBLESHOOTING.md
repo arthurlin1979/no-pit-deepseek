@@ -10,6 +10,8 @@
 - 速度數字對不上 → 查 DS-013 → 以引擎 timings 為準。
 - oQh 模型載入報版本不支援 → 查 DS-016 → 重啟 oMLX server 再載。
 - 改了設定重啟後消失 → 查 DS-017 → 走 admin PUT＋三處備份。
+- 放了 chat_template.jinja 卻沒生效／換模板沒反應 → 查 DS-021 → oMLX `deepseek_v41` 走 Python encoder，跑 `v1.7/omlx/apply_v17_omlx_encoding.py`＋重啟。
+- oMLX 更新後合約消失 → 查 DS-021 → 重跑 `apply_v17_omlx_encoding.py`、`check_v17_omlx_encoding.py`、重啟 server（`v1.7/omlx/README.md` 升級 SOP）。
 
 ## 使用限制
 

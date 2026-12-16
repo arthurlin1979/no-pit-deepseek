@@ -26,6 +26,7 @@ ID 統一 `DS-xxx`。本表只作入口，深度在 `catalogue/records.md`。
 | DS-018 | KV 位元；社群＋本專案 | 越低越快就好 | 榜上清一色 KV4（3 只快 4%，保真未驗）。驗：v12 同分再定 |
 | DS-019 | 難題打轉；本專案 | 模型笨 | 裸奔通病（Q5 裸奔同症 20）；套模板解，非加規則。驗：v12 turn-limit 18→模板輪 |
 | DS-020 | 原生下載註冊；oMLX＋本專案 | 土炮 hf 下完直接能用 | server 認不得新目錄；走原生 hf/download 任務秒驗收＋註冊。驗：models 表出現 |
+| DS-021 | 模板位置；oMLX＋本專案 | 放 chat_template.jinja 就生效 | `deepseek_v41` 的 Processor 蓋掉 tokenizer 模板、走 Python `encoding.py`；Jinja 白做。改 App bundle 的 `encoding.py`＋`processing.py`（腳本見 `v1.7/omlx/README.md`）並重啟；App 更新會覆蓋，之後重跑 apply。驗：check 五項 OK＋prompt 前綴含合約 |
 
 ## 使用限制
 

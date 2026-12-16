@@ -37,6 +37,7 @@
 - [v1.7 版自述](v1.7/RELEASE.md)：1214＋oMLX 增補的故事。
 - [v1.7 oMLX 設定範本](v1.7/omlx/ds1214-oq25h-settings.example.json)：去識別化的設定範本（無密鑰）。
 - [v1.7 oMLX 工具](v1.7/omlx/)：套用與檢查腳本＋QUICKSTART（含合約 encoder patch `apply_v17_omlx_encoding.py`）。
+- [v1.7 oMLX 維護手冊](v1.7/omlx/README.md)：首次安裝、升級後重套 SOP、回滾與驗收清單。
 
 ## 最小操作方式
 
