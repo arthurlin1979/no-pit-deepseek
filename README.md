@@ -41,6 +41,7 @@
 - [v1.8 版自述](v1.8/RELEASE.md)：v1.6 合約＋7 條 oMLX 實戰補規則（含 15 題重測與 budget 測試）。
 - [v1.8 完整契約](v1.8/contract_v18.txt)／[工具契約](v1.8/tool_v18.txt)：oMLX encoder 現行注入的文字。
 - [v1.8 補丁腳本](v1.8/omlx/)：`apply_v18_addendum.py`、`check_v18_addendum.py`。
+- [實戰報告](reports/)：2026-12-16 的 1214 上線、oMLX encoder 安裝、100 題前後對比、v1.8／v1.3 收尾報告。
 
 ## 最小操作方式
 
