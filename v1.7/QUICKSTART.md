@@ -6,6 +6,7 @@
 2. 載入：`POST /admin/api/models/DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp/load`。oQh v2 報錯先重啟 oMLX server（舊行程跑舊碼）。
 3. 套參數：`OMLX_ADMIN_KEY=<key> python3 omlx/apply_v17_omlx.py`（KV4／MTP8／512K／engram SSD offload）。
 4. 驗收：`python3 omlx/check_v17_omlx.py`＋一次 chat 冒煙（同發測速，預期 TG ~41、TTFT <0.3s）。
+5. 合約：`python3 omlx/apply_v17_omlx_encoding.py`（patch oMLX App bundle 的 `patches/deepseek_v41/encoding.py`＋`processing.py`；`--dry-run` 先看）→ `python3 omlx/check_v17_omlx_encoding.py` → 重啟 oMLX server＋重載模型 → 冒煙（聊天／工具呼叫／JSON-only）。oMLX 更新後重跑一次（會覆蓋）。
 
 ## 使用限制
 

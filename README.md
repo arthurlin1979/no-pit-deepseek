@@ -36,7 +36,7 @@
 - [重套工具](v1.1.80/reapply.sh)：更新後一鍵重套。
 - [v1.7 版自述](v1.7/RELEASE.md)：1214＋oMLX 增補的故事。
 - [v1.7 oMLX 設定範本](v1.7/omlx/ds1214-oq25h-settings.example.json)：去識別化的設定範本（無密鑰）。
-- [v1.7 oMLX 工具](v1.7/omlx/)：套用與檢查腳本＋QUICKSTART。
+- [v1.7 oMLX 工具](v1.7/omlx/)：套用與檢查腳本＋QUICKSTART（含合約 encoder patch `apply_v17_omlx_encoding.py`）。
 
 ## 最小操作方式
 
