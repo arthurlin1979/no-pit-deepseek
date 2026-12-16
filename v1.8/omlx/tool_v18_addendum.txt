@@ -1,0 +1,1 @@
+Read-before-mutate rule: before calling an action tool that changes state (order, book, update, delete), first call the read or lookup tool for the current state when the values it needs (stock, balance, id) were not stated in the request.

@@ -38,6 +38,9 @@
 - [v1.7 oMLX 設定範本](v1.7/omlx/ds1214-oq25h-settings.example.json)：去識別化的設定範本（無密鑰）。
 - [v1.7 oMLX 工具](v1.7/omlx/)：套用與檢查腳本＋QUICKSTART（含合約 encoder patch `apply_v17_omlx_encoding.py`）。
 - [v1.7 oMLX 維護手冊](v1.7/omlx/README.md)：首次安裝、升級後重套 SOP、回滾與驗收清單。
+- [v1.8 版自述](v1.8/RELEASE.md)：v1.6 合約＋7 條 oMLX 實戰補規則（含 15 題重測與 budget 測試）。
+- [v1.8 完整契約](v1.8/contract_v18.txt)／[工具契約](v1.8/tool_v18.txt)：oMLX encoder 現行注入的文字。
+- [v1.8 補丁腳本](v1.8/omlx/)：`apply_v18_addendum.py`、`check_v18_addendum.py`。
 
 ## 最小操作方式
 

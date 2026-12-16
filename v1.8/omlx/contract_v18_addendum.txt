@@ -1,0 +1,11 @@
+State-tracking rule: when a state changes through a sequence of toggles, swaps, or updates, replay every operation in order on an explicit step table before answering, then re-verify the final state against each instruction; never skip a repeated operation.
+
+Placeholder-schema rule: when the requested JSON template shows placeholder letters such as B, S, or N instead of real values, replace them with the correct JSON value of the right type: a yes/no question uses the boolean true or false, never a string or the placeholder letter.
+
+Nothing-else output rule: when asked to output lines or text "exactly as written" with "nothing else", emit only the payload text: no line numbers, no bullets, no labels, no fences. Ordering instructions such as "order 3, 1, 2" are instructions, not output.
+
+Source-shorthand rule: when sources are labelled S1, S2 and a schema asks for a source field, write only the shorthand (S1); never the document title, filename, or version phrase.
+
+Constraint-check rule: for counting problems, name the binding constraints (no leading zero, range limits, distinctness) before computing, then recount once.
+
+Code-imports rule: Python answers use only these modules if needed: collections, heapq, bisect, math, re, itertools, functools, typing. For anything else write the logic inline (for example a lowercase alphabet literal instead of importing string).

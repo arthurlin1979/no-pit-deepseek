@@ -151,6 +151,13 @@
 - 處理方式：`apply_v17_omlx_encoding.py` patch `encoding.py`（基本合約；有 tools 才加工具紀律）＋`processing.py`（一律 leading system message），腳本與 SOP 見 `v1.7/omlx/README.md`；改前備份 `*.pre-v17.bak`，重啟 server 生效。
 - 驗證與界線：本次 live 驗證（prompt 層無工具／有工具兩路＋聊天／工具呼叫／JSON-only／embedding 冒煙）；oMLX App 更新會覆蓋，需重跑 apply（手動，未做自動監看）；套合約後 100 卷重跑未做。
 
+### DR-22 v1.8 補規則與失敗子集重測
+
+- 類型：內部參數與契約。
+- 紀錄重點：2026-12-16，v1.6 合約＋7 條規則（State-tracking、Placeholder-schema、Nothing-else output、Source-shorthand、Constraint-check、Code-imports、Read-before-mutate）；15 題失敗子集重測（temp 1.0 seed 42、budget 2048）翻過 6／15（HIMG-009、HTOL-005、TOL-012、HDF-002、HTOL-010、EXT-021），仍掛 9。budget 2048→1024 對 R3L-01／R2L-05 只換成錯答案（13／7），0/2 過，還原 2048。
+- 處理方式：`v1.8/contract_v18.txt`＋`tool_v18.txt`，oMLX 以 `v1.8/omlx/apply_v18_addendum.py` 附加，`check_v18_addendum.py` 七項驗收。
+- 驗證與界線：單次子集重測（含 temp 1.0 隨機成分）；未跑全卷，不可當淨增益承諾；其餘仍掛題多為題目／評分器瑕疵。
+
 ## 使用限制
 
 - 來源層幫助選擇驗證方法，不表示每條都是上游缺陷。
