@@ -29,3 +29,9 @@ v1.8 = v1.6 主文（`../v1.6/contract_v16.txt`、`tool_v16.txt`）逐字沿用�
 ## 證據邊界
 - 規則對分數的影響只測了失敗子集（單次）；全卷前後對比未跑。
 - 未改題庫；v1.3 題庫修正另案。
+
+## 全卷四格（2026-12-16，Mac Studio M3 Ultra 512G）
+- 簡單 v0.1（105 題）：原版模板 99/105 → v1.8 模板 **104/105**（+5）。
+- 困難 v1.3（100 題，5 題瑕疵修正）：原版模板 70/100 → v1.8 模板 **94/100**（+24；原版 turn-limit 20、bad-args 2 全消）。
+- v1.8＋v1.3 剩 6 題：HOPS-004、R3L-01、R2L-05、HMATH-010、R9I-01、R2C-02。
+- 條件：temp 1.0、top_p 0.95、top_k 20、seed 42、reasoning_effort low、budget 2048、pass@1 單次；報告 `reports/2026-12-16-ds1214-v18-four-grid.md`；raw JSON 在 `v1.8/results/`。

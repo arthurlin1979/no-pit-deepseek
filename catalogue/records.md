@@ -168,3 +168,11 @@
 - v0.1：raw ability 83 → 102/105（ability 87、code 10、speed 5）；剩 EXT-048（flaky 8-9/9）、V2-Q022（flaky）、R8T-01（已知限制：同形 tool result 无位置感）。
 - v1.2：raw ability 52/84 → 翻 22 題（v1.3–v1.5 接力）；剩 12（圖片 3、格式 2、邏輯 2、tool 4、code 1/R9C-02）。
 - 工具链：apply/check per-version，anchor 不变（effort 行＋render_tools 接合处），只改 COPY，live 需重启生效。
+
+### DR-23 v1.8 四格全卷（2026-12-16）
+
+- 類型：內部參數與契約。
+- 紀錄重點：Mac Studio M3 Ultra 512G／oMLX 0.8.6rc2／DeepSeek 1214 oQ2.5h（KV4、MTP8、512K、budget 2048、temp 1.0 seed 42、pass@1 單次）。原版模板：v0.1 99/105、v1.3 70/100；v1.8 模板：v0.1 **104/105**、v1.3 **94/100**。v1.8＋v1.3 剩 HOPS-004、R3L-01、R2L-05、HMATH-010、R9I-01、R2C-02；原版＋v1.3 的 turn-limit 20、bad-args 2 在 v1.8 全消。
+- 處理方式：無新動作（模板已在 v1.7＋v1.8 注入）；保留 raw JSON 於 `v1.8/results/`，報告 `reports/2026-12-16-ds1214-v18-four-grid.md`。
+- 驗證與界線：單次 pass@1 實測；v1.3 題庫修 5 題瑕疵；跑完原版已還原 v1.8 encoder（check 5＋7 全綠、重載、JSON-only 冒煙）。
+
