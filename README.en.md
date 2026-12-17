@@ -1,4 +1,4 @@
-# No-Pit: DeepSeek V4.1 Flash + Maya-DS
+# No-Pit: DeepSeek V4.1 Flash (Maya-DS + 1214 Mac oMLX)
 
 [中文版](README.md)
 
@@ -6,9 +6,19 @@
 
 Check date: 2026-12-18 (Maya-DS history 2026-11-26; v1.7 1214＋oMLX addendum 2026-12-16; 12/17–18 incident and loop clarification)
 
-Field notes for running DeepSeek V4.1 Flash on Maya-DS: parameters, patches, and measurements on an RTX PRO 6000. No engine-switching operations included.
+Field notes for running DeepSeek V4.1 Flash: Maya-DS on an RTX PRO 6000, and 1214 oQ2.5h on a 512G Mac Studio with oMLX — parameters, patches, output contracts, and measurements.
 
 This repo covers version pinning, install, acceptance, output contract, cache, and speed. Numbers come from local reports and engine logs, partly organized with AI help.
+
+## Homepage at a glance (2026-12-18)
+
+| Topic | Current takeaway |
+|---|---|
+| 1214 quality and loops | Original template on hard v1.3: 70/100 (20 turn-limit loops) → v1.8 template **94/100** (0 turn-limit); easy v0.1 99→**104/105**. Lower quants (Q1/Q2) are outside this repo's verified scope |
+| 1214 speed / memory | Short-prompt TTFT about 0.06–0.27s, TG about 41 tok/s; model memory about 214GiB, hot cache cap 64GB |
+| 1214 oMLX incident | Killed by macOS jetsam on 2026-12-17, recovered; `memory_guard_tier=custom 360GiB` and watchdog still pending |
+| Maya-DS 1017 baseline | 88/89 on 89 tasks (89/89 with fair harness); median decode about 70 tok/s; v1.1.80 contract and patches retained |
+| Latest reports | 12/16 v1.8 four-grid; 12/17 5094 Maya 1214 download; 12/18 oMLX jetsam recovery and crash-prevention review |
 
 ## Why this repo exists
 

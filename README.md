@@ -1,4 +1,4 @@
-# 不踩坑：DeepSeek V4.1 Flash ＋ Maya-DS
+# 不踩坑：DeepSeek V4.1 Flash（Maya-DS ＋ 1214 Mac oMLX）
 
 [English version](README.en.md)
 
@@ -6,9 +6,19 @@
 
 核對日期：2026-12-18（Maya-DS 歷史段 2026-11-26；v1.7 1214＋oMLX 增補 2026-12-16；12/17–18 事故與 loop 釐清）
 
-給 AI agents 與開發者用的 Maya-DS 實戰紀錄：在 RTX PRO 6000 上把 DeepSeek V4.1 Flash 跑穩的參數、補丁與量測，不含其他引擎的切換操作。
+給 AI agents 與開發者用的 DeepSeek V4.1 Flash 實戰紀錄：Maya-DS 在 RTX PRO 6000、1214 oQ2.5h 在 Mac Studio 512G＋oMLX 的參數、補丁、輸出契約與量測。
 
 本專案整理版本選擇、安裝、驗收、輸出契約、快取與速度量測。數字來自 OB 報告與引擎日誌，部分由 AI 協助整理，不宣稱所有方法皆為原創。
+
+## 首頁速覽（2026-12-18）
+
+| 主題 | 目前結論 |
+|---|---|
+| 1214 品質與 loop | 原版模板困難 v1.3 70/100（turn-limit 20）→ v1.8 模板 **94/100**（turn-limit 0）；簡單 v0.1 99→**104/105**。低量化 Q1／Q2 不在本專案驗證範圍 |
+| 1214 速度／記憶體 | 短 prompt TTFT 約 0.06–0.27 秒、TG 約 41 tok/s；模型記憶體約 214GiB、熱快取上限 64GB |
+| 1214 oMLX 事故 | 2026-12-17 被 macOS jetsam 終止，已復原；`memory_guard_tier=custom 360GiB` 與 watchdog 仍待實施 |
+| Maya-DS 1017 基線 | 89 題 88/89（公平 harness 89/89）；decode 中位約 70 tok/s；v1.1.80 契約與補丁保留 |
+| 最新報告 | 12/16 v1.8 四格全卷；12/17 5094 Maya 1214 下載；12/18 oMLX jetsam 復原與死當預防檢討 |
 
 ## 為什麼有這個專案
 
