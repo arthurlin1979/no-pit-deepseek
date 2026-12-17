@@ -1,6 +1,6 @@
 # AGENTS.md — no-pit-deepseek
 
-核對日期：2026-11-26（v1.7 增補 2026-12-16）
+核對日期：2026-12-18（v1.7 增補 2026-12-16；v1.8／事故／loop 2026-12-18）
 
 1. 先讀 `README.md` 與 `catalogue/INDEX.md`，再動工；不要憑記憶編數字。
 2. 開工前查 `PITFALLS.md`（DS-xxx），症狀先對速查表，再追 `catalogue/records.md` 原編號。

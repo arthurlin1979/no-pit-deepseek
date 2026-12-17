@@ -1,6 +1,6 @@
 # PITFALLS — DeepSeek ＋ Maya-DS 速查表
 
-核對日期：2026-11-26（v1.7 增補 2026-12-16：DS-016 起為 1214＋oMLX）
+核對日期：2026-12-18（v1.7 增補 2026-12-16：DS-016 起為 1214＋oMLX；12/18 增補 DS-022 起）
 
 ID 統一 `DS-xxx`。本表只作入口，深度在 `catalogue/records.md`。
 
@@ -27,6 +27,9 @@ ID 統一 `DS-xxx`。本表只作入口，深度在 `catalogue/records.md`。
 | DS-019 | 難題打轉；本專案 | 模型笨 | 裸奔通病（Q5 裸奔同症 20）；套模板解，非加規則。驗：v12 turn-limit 18→模板輪 |
 | DS-020 | 原生下載註冊；oMLX＋本專案 | 土炮 hf 下完直接能用 | server 認不得新目錄；走原生 hf/download 任務秒驗收＋註冊。驗：models 表出現 |
 | DS-021 | 模板位置；oMLX＋本專案 | 放 chat_template.jinja 就生效 | `deepseek_v41` 的 Processor 蓋掉 tokenizer 模板、走 Python `encoding.py`；Jinja 白做。改 App bundle 的 `encoding.py`＋`processing.py`（腳本見 `v1.7/omlx/README.md`）並重啟；App 更新會覆蓋，之後重跑 apply。驗：check 五項 OK＋prompt 前綴含合約 |
+| DS-022 | oMLX 1214 死當；oMLX＋macOS | App 還活著但 server 消失、log 無 traceback，以為程式 bug | 查 `JetsamEvent` 是否為 VM compressor 空間不足，並看 RSS／熱快取／fseventsd／Docker。2026-12-17 事故：oMLX 277GB＋fseventsd 66GB＋Docker 48GB。熱快取 160→64GB、重開回收 fseventsd；預防見 DR-24／DR-25（尚未實施） |
+| DS-023 | 「1214 不好用／回 loop」；社群說法＋本專案 | 以為模型本身只會打轉，或以為調 thinking budget 能救 | 原版模板困難卷 70/100（turn-limit 20）；套 v1.8 後 94/100、turn-limit 0；8192→2048 與預算 1024 測試都沒有改善打轉。先確認是否裸模板或更低量化（Q1／Q2），本專案驗證的是 oQ2.5h-ngram-mtp。驗：`check_v17`＋`check_v18` 全 OK |
+| DS-024 | oMLX 記憶體防護 tier；oMLX 內建設定 | 以為 `aggressive` 有防護就安全 | `aggressive` 只留約 2%（此機 4GiB）給系統，並允許把其他 App 一半 active memory 壓進 compressor；上次死因正是 compressor 空間不足。建議 `memory_guard_tier=custom`／360GiB（可即時套用，尚未實施）＋ oMLX health watchdog。見 DR-25 |
 
 ## 使用限制
 

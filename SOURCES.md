@@ -1,6 +1,6 @@
 # SOURCES — 來源、版本、證據邊界
 
-核對日期：2026-11-26
+核對日期：2026-12-18（v1.7 1214＋oMLX 2026-12-16；12/17–18 事故與 loop 釐清）
 
 ## 來源種類
 
@@ -26,7 +26,10 @@
 - `2026-12-16-ds1214-100test-baseline.md`（v01 99/105、v12 66/100 裸奔基線）
 - `2026-12-16-mac-1214-asr-ocr-vl.md`（Mac 模型群＋傳圖鏈路，1214 段）
 - `2026-12-16-ds1214-v18-bench-v13.md`（v1.8 規則、15 題子集重測、v1.3 題庫修正與 5/5 重測）
-- 已複製到 `reports/`：`2026-12-16-ds1214-100test-baseline.md`、`2026-12-16-ds1214-v17-100test.md`、`2026-12-16-ds1214-v18-bench-v13.md`、`2026-12-16-ds1214-oq25h-tuning.md`、`2026-12-16-omlx-v17-contract-install.md`、`2026-12-16-ds1214-v18-four-grid.md`。
+- `2026-12-17-maya-ds1214-5094-download.md`（5094 Maya-XS／UD-IQ2_XXS 1214 下載與 pack）
+- `2026-12-18-omlx-jetsam-recovery.md`（1214 oMLX jetsam 事故、熱快取修正與復原）
+- `2026-12-18-omlx-deepseek-crash-prevention.md`（死當預防檢討：memory guard 與 watchdog 建議）
+- 已複製到 `reports/`：`2026-12-16-ds1214-100test-baseline.md`、`2026-12-16-ds1214-v17-100test.md`、`2026-12-16-ds1214-v18-bench-v13.md`、`2026-12-16-ds1214-oq25h-tuning.md`、`2026-12-16-omlx-v17-contract-install.md`、`2026-12-16-ds1214-v18-four-grid.md`、`2026-12-16-mac-1214-client-cutover.md`、`2026-12-17-maya-ds1214-5094-download.md`、`2026-12-18-omlx-jetsam-recovery.md`、`2026-12-18-omlx-deepseek-crash-prevention.md`。
 
 未收錄：切換至其他引擎的操作報告（依要求排除）。
 

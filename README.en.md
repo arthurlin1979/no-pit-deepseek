@@ -4,7 +4,7 @@
 
 ![House cat](assets/cat.jpg)
 
-Check date: 2026-11-26
+Check date: 2026-12-18 (Maya-DS history 2026-11-26; v1.7 1214＋oMLX addendum 2026-12-16; 12/17–18 incident and loop clarification)
 
 Field notes for running DeepSeek V4.1 Flash on Maya-DS: parameters, patches, and measurements on an RTX PRO 6000. No engine-switching operations included.
 
@@ -39,6 +39,12 @@ On the technical side: DeepSeek V4.1 Flash runs on Maya-DS, but the defaults tar
 - [v1.1.80 notes](v1.1.80/RELEASE.en.md)
 - [v1.7 notes (1214＋oMLX addendum)](v1.7/RELEASE.md)
 - [v1.7 oMLX settings template](v1.7/omlx/ds1214-oq25h-settings.example.json)
+- [v1.8 notes](v1.8/RELEASE.md): v1.6 contract + 7 oMLX field rules (15-question subset retest and budget test)
+- [v1.8 contract](v1.8/contract_v18.txt) / [tool contract](v1.8/tool_v18.txt)
+- [Field reports](reports/): 1214 tuning, oMLX encoder install, 100-task before/after, v1.8 four-grid full runs (raw JSON in `v1.8/results/`)
+- [1214 oMLX crash and recovery](reports/2026-12-18-omlx-jetsam-recovery.md): 2026-12-17 jetsam evidence, hot cache 160GB→64GB, recovery and verification
+- [1214 crash-prevention review](reports/2026-12-18-omlx-deepseek-crash-prevention.md): `memory_guard_tier=aggressive` risk, `custom 360GiB` and watchdog design (not applied yet)
+- [5094 Maya 1214 download](reports/2026-12-17-maya-ds1214-5094-download.md): Maya-XS (283.3GB) and UD-IQ2_XXS (with Q6_K Engram) downloaded, not calibrated or started yet
 
 ## Core table
 
@@ -50,11 +56,32 @@ On the technical side: DeepSeek V4.1 Flash runs on Maya-DS, but the defaults tar
 | Decode | Median about 70 tok/s clean; lower with contention |
 | 250K refetch | About 0.21s after switching conversations |
 
+## DeepSeek 1214 on Mac oMLX (2026-12-16 to 12-18)
+
+| Item | Value (checked 2026-12-18) |
+|---|---|
+| Model | Jundot `DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp` (422G) |
+| Engine | oMLX 0.8.6rc2; KV4 / MTP8 / 512K / engram SSD / thinking budget 2048 / `reasoning_effort low` |
+| Four-grid (v1.3 / v0.1) | Original template 70/100, 99/105 → v1.8 template **94/100, 104/105** |
+| Tool turn-limit loops | Original + v1.3 **20 questions** → v1.8 + v1.3 **0** (v0.1 1→0) |
+| Speed (final config) | Short-prompt TTFT about 0.06–0.27s; decode TG about 41 tok/s; cold prefill about 900–1100 tok/s |
+| Memory | Model memory about 214GiB; `hot_cache_max_size` lowered from 160GB to 64GB |
+| Incident | 2026-12-17 20:34 killed by macOS jetsam (oMLX 277GB + fseventsd 66GB + Docker 48GB); recovered, memory guard and watchdog not applied yet |
+
+### Why do some people call 1214 hard to use or say it replies in a loop?
+
+- **The bare model really does loop in tool chains**: hard v1.3 scored 70/100 on the original template with 20 turn-limit failures; with `no-pit-deepseek v1.8` it scores 94/100 with 0 turn-limit failures. Easy v0.1 rises from 99/105 to 104/105.
+- **It is not a too-small thinking budget**: 8192→2048 tests did not reduce looping, and lowering the budget to 1024 on the v1.8 set did not rescue R3L-01/R2L-05; the lever is the v1.8 template.
+- **Do not mix in lower quants**: this repo verifies `oQ2.5h-ngram-mtp` (422G); 1-bit/2-bit quants have separate quality trade-offs and do not represent this configuration.
+- The Mac `ds41-1214-oQ2h` deployment has v1.8 applied (`check_v17` 5 checks + `check_v18` 7 checks OK). For a reported loop, first check bare template vs low quant vs the 2048 thinking budget being exhausted by a long question.
+
 ## Known limits
 
 - Immediate resend of the same prompt does not hit slots; this is engine semantics.
 - Abliteration costs about 5% decode; disable per request if needed.
 - Idle RAM does not speed decode; use it for conversation slots.
+- oMLX 1214 was once killed by macOS jetsam when hot cache was capped at 160GB; the cap is now 64GB and recovered, but `memory_guard_tier=custom 360GiB` and an oMLX watchdog are still pending (see `reports/2026-12-18-omlx-deepseek-crash-prevention.md`).
+- The v1.8 four-grid run is single-pass, temp 1.0, seed 42, pass@1; ±2 question variance cannot be excluded.
 
 
 ## Contract v1–v1.6 (verified live 2026-12-11, 5092 Maya-S 1.2.11 + 524288)
@@ -79,7 +106,7 @@ MIT, see [LICENSE](LICENSE).
 
 ## Scope
 
-- Historical record; not a live guarantee. v1.7 adds the 1214＋oMLX addendum (2026-12-16).
+- Historical record; not a live guarantee. v1.7 adds the 1214＋oMLX addendum (2026-12-16); v1.8 and the 12/17–18 incident/loop notes were collected on 2026-12-18.
 - Out of scope: private logs, absolute home paths; v1.7 is the first non-Maya engine admitted, by maintainer decision.
 
 ## Limits

@@ -4,7 +4,7 @@
 
 ![鎮站之貓](assets/cat.jpg)
 
-核對日期：2026-11-26
+核對日期：2026-12-18（Maya-DS 歷史段 2026-11-26；v1.7 1214＋oMLX 增補 2026-12-16；12/17–18 事故與 loop 釐清）
 
 給 AI agents 與開發者用的 Maya-DS 實戰紀錄：在 RTX PRO 6000 上把 DeepSeek V4.1 Flash 跑穩的參數、補丁與量測，不含其他引擎的切換操作。
 
@@ -41,7 +41,10 @@
 - [v1.8 版自述](v1.8/RELEASE.md)：v1.6 合約＋7 條 oMLX 實戰補規則（含 15 題重測與 budget 測試）。
 - [v1.8 完整契約](v1.8/contract_v18.txt)／[工具契約](v1.8/tool_v18.txt)：oMLX encoder 現行注入的文字。
 - [v1.8 補丁腳本](v1.8/omlx/)：`apply_v18_addendum.py`、`check_v18_addendum.py`。
-- [實戰報告](reports/)：2026-12-16 的 1214 上線、oMLX encoder 安裝、100 題前後對比、四格全卷對照、v1.8／v1.3 收尾報告。
+- [實戰報告](reports/)：1214 上線與調參、oMLX encoder 安裝、100 題前後對比、v1.8 四格全卷（raw JSON 在 `v1.8/results/`）。
+- [1214 oMLX 死當事故與復原](reports/2026-12-18-omlx-jetsam-recovery.md)：2026-12-17 Mac oMLX 被 macOS jetsam 終止的證據、熱快取 160GB→64GB、復原與驗證。
+- [1214 死當預防檢討](reports/2026-12-18-omlx-deepseek-crash-prevention.md)：`memory_guard_tier=aggressive` 風險、`custom 360GiB` 與 watchdog 設計（尚未實施）。
+- [5094 Maya 1214 下載](reports/2026-12-17-maya-ds1214-5094-download.md)：Maya-XS（283.3GB）與 UD-IQ2_XXS（含 Q6_K Engram）下載完成，尚未啟動校準。
 
 ## 最小操作方式
 
@@ -68,12 +71,33 @@
 | 思考預算 | 2048，`reasoning_effort low` |
 | 去審查 | abliteration 預設 on，約慢 5% |
 
+## DeepSeek 1214 在 Mac oMLX（2026-12-16～12-18）
+
+| 項目 | 值（核對日期 2026-12-18） |
+|---|---|
+| 模型 | Jundot `DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp`（422G） |
+| 引擎 | oMLX 0.8.6rc2；KV4／MTP8／512K／engram SSD／thinking budget 2048／`reasoning_effort low` |
+| 四格全卷（v1.3／v0.1） | 原版模板 70/100、99/105 → v1.8 模板 **94/100、104/105** |
+| 工具打轉（turn-limit） | 原版＋v1.3 **20 題** → v1.8＋v1.3 **0 題**（v0.1 1→0） |
+| 速度（定稿設定） | 短 prompt TTFT 約 0.06–0.27 秒；解碼 TG 約 41 tok/s；冷 prefill 約 900–1100 tok/s |
+| 記憶體 | 模型記憶體約 214GiB；`hot_cache_max_size` 已由 160GB 降為 64GB |
+| 事故 | 2026-12-17 20:34 被 macOS jetsam 終止（oMLX 277GB＋fseventsd 66GB＋Docker 48GB）；已復原，記憶體防護與 watchdog 尚未實施 |
+
+### 為什麼有人說 1214 不好用、會回 loop？
+
+- **裸模型真的會打轉**：困難卷 v1.3 原版只有 70/100，其中 turn-limit（工具迴圈）20 題；但套 `no-pit-deepseek v1.8` 後是 94/100、turn-limit 0。簡單卷也從 99/105 升到 104/105。
+- **不是 thinking budget 太小**：8192→2048 的測試對打轉沒有改善，把 v1.8 題目上的 budget 降到 1024 也救不了 R3L-01／R2L-05；槓桿是 v1.8 模板。
+- **低量化不要混談**：本專案驗證的是 `oQ2.5h-ngram-mtp`（422G）；1-bit／2-bit 這類更低量化的品質另當別論，不能拿來代表這個配置。
+- 目前 Mac 的 `ds41-1214-oQ2h` 已套 v1.8（`check_v17` 5 項＋`check_v18` 7 項全 OK）；若遇到 loop，先確認是裸模板、低量化，還是 thinking 2048 被長題吃光。
+
 ## 已知限制
 
 - 250K 同 prompt 立即重送不會命中 slot，這是引擎語義，不是故障。
 - abliteration 會讓 decode 慢約 5%，要速度可在單一 request 關掉。
 - 閒置 RAM 幫不了 decode（專家已全在 RAM），只能拿去加大對話保留。
 - `chat_template.jinja` 不是 DeepSeek 渲染路徑，改它沒用。
+- oMLX 1214 曾在熱快取上限 160GB 時被 macOS jetsam 終止；現已降為 64GB 並復原，但 `memory_guard_tier=custom 360GiB` 與 oMLX watchdog 仍待實施（見 `reports/2026-12-18-omlx-deepseek-crash-prevention.md`）。
+- v1.8 四格全卷是單次 temp 1.0 seed 42、pass@1；±2 題波動不可排除。
 
 ## 授權
 
@@ -81,7 +105,7 @@ MIT，見 [LICENSE](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD
 
 ## 範圍與維護
 
-- 歷史記載，未重跑全部流程驗證；僅保證 v1.1.80 在當時環境的行為，v1.7 保證 2026-12-16 Mac Studio 512G＋oMLX 0.8.6rc2 的記載行為。
+- 歷史記載，未重跑全部流程驗證；僅保證 v1.1.80 在當時環境的行為，v1.7 保證 2026-12-16 Mac Studio 512G＋oMLX 0.8.6rc2 的記載行為；v1.8 與 12/17–18 事故／loop 段為 2026-12-18 整理。
 - 不屬於本包的東西：私人對話紀錄、家目錄絕對路徑；v1.7 起含 oMLX 1214 增補（Maya-DS 以外第一個收錄的引擎，由維護者決定放寬）。
 
 ## 使用限制
