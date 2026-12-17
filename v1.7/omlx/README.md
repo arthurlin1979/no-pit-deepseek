@@ -37,7 +37,7 @@
 
 oMLX App 更新會換掉整個 App bundle，`encoding.py`／`processing.py` 的改動會被覆蓋；合約就沒了。處理方式：
 
-1. 跑 `python3 apply_v17_omlx_encoding.py`（它會自動讀 repo 的 v1.6 契約文字、留新的 `*.pre-v17.bak`）。
+1. 跑 `python3 apply_v17_omlx_encoding.py`（它會自動讀 repo 的 `old/v1.6` 契約文字、留新的 `*.pre-v17.bak`）。
 2. 跑 `python3 check_v17_omlx_encoding.py`，五項全 OK。
 3. 重啟 oMLX server（`~/.omlx/bin/omlx serve`；本機 App 控制 socket 常不可用，直接 kill `omlx-server` 再以 `nohup ~/.omlx/bin/omlx serve > /tmp/omlx-serve.log 2>&1 &` 起）→ admin load 模型 → 冒煙三步（聊天／工具呼叫／JSON-only）。
 4. 若 `apply` 說 anchor not found／count != 1：新版 oMLX 改了 `encoding.py` 結構，先停手，比對新舊檔再改腳本（不要硬套）。

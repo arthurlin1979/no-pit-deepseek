@@ -51,6 +51,7 @@ On the technical side: DeepSeek V4.1 Flash runs on Maya-DS, but the defaults tar
 - [v1.7 oMLX settings template](v1.7/omlx/ds1214-oq25h-settings.example.json)
 - [v1.8 notes](v1.8/RELEASE.md): v1.6 contract + 7 oMLX field rules (15-question subset retest and budget test)
 - [v1.8 contract](v1.8/contract_v18.txt) / [tool contract](v1.8/tool_v18.txt)
+- [Legacy contracts v1–v1.6](old/README.md): historical versions now live under `old/` (`old/v1.6` is still the base read by v1.7/v1.8)
 - [Field reports](reports/): 1214 tuning, oMLX encoder install, 100-task before/after, v1.8 four-grid full runs (raw JSON in `v1.8/results/`)
 - [1214 oMLX crash and recovery](reports/2026-12-18-omlx-jetsam-recovery.md): 2026-12-17 jetsam evidence, hot cache 160GB→64GB, recovery and verification
 - [1214 crash-prevention review](reports/2026-12-18-omlx-deepseek-crash-prevention.md): `memory_guard_tier=aggressive` risk, `custom 360GiB` and watchdog design (not applied yet)

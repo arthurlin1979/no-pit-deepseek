@@ -12,7 +12,7 @@ Edits under <app>/Contents/Resources/omlx/patches/deepseek_v41/:
   2. processing.py: Processor.apply_chat_template always leads with a system
      message so the contract renders even when the caller sends none.
 
-Contract text = ../v1.6/contract_v16.txt + tool_v16.txt (same text Maya ran).
+Contract text = old/v1.6/contract_v16.txt + tool_v16.txt (same text Maya ran).
 Backups: <target>.pre-v17.bak beside the original files.
 Re-run after every oMLX app update; refuses to double-patch.
 Usage: python3 apply_v17_omlx_encoding.py [--app /Applications/oMLX.app] [--dry-run]
@@ -22,7 +22,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO_V16 = os.path.normpath(os.path.join(HERE, "..", "..", "v1.6"))
+REPO_V16 = os.path.normpath(os.path.join(HERE, "..", "..", "old", "v1.6"))
 CONTRACT_FILE = os.path.join(REPO_V16, "contract_v16.txt")
 TOOL_FILE = os.path.join(REPO_V16, "tool_v16.txt")
 

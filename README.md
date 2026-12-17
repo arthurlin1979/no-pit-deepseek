@@ -51,6 +51,7 @@
 - [v1.8 版自述](v1.8/RELEASE.md)：v1.6 合約＋7 條 oMLX 實戰補規則（含 15 題重測與 budget 測試）。
 - [v1.8 完整契約](v1.8/contract_v18.txt)／[工具契約](v1.8/tool_v18.txt)：oMLX encoder 現行注入的文字。
 - [v1.8 補丁腳本](v1.8/omlx/)：`apply_v18_addendum.py`、`check_v18_addendum.py`。
+- [舊版合約 v1–v1.6](old/README.md)：歷史版本集中放在 `old/`（`old/v1.6` 仍是 v1.7／v1.8 的底本）。
 - [實戰報告](reports/)：1214 上線與調參、oMLX encoder 安裝、100 題前後對比、v1.8 四格全卷（raw JSON 在 `v1.8/results/`）。
 - [1214 oMLX 死當事故與復原](reports/2026-12-18-omlx-jetsam-recovery.md)：2026-12-17 Mac oMLX 被 macOS jetsam 終止的證據、熱快取 160GB→64GB、復原與驗證。
 - [1214 死當預防檢討](reports/2026-12-18-omlx-deepseek-crash-prevention.md)：`memory_guard_tier=aggressive` 風險、`custom 360GiB` 與 watchdog 設計（尚未實施）。
@@ -124,9 +125,9 @@ MIT，見 [LICENSE](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD
 - 沒有重跑全部 live 流程，歷史搜尋鏈未完整保留。
 - 新問題先歸類再補來源；不要因相似錯誤碼套用過去根因。
 
-## no-pit-deepseek 合約 v1–v1.6（2026-12-11 上線驗證，5092 Maya-S 1.2.11＋524288）
+## no-pit-deepseek 合約 v1–v1.6（歷史版本，現位於 `old/`；2026-12-11 上線驗證，5092 Maya-S 1.2.11＋524288）
 
-針對 100 題（no-pit-llm-test-100）raw 測出的協議稅，逐版加規則，用 apply 腳本注入 `serve/ds41_encoding.py`（anchor：effort 行＋render_tools 接合處），check 腳本四項驗收：
+針對 100 題（no-pit-llm-test-100）raw 測出的協議稅，逐版加規則，用 apply 腳本注入 `serve/ds41_encoding.py`（anchor：effort 行＋render_tools 接合處），check 腳本四項驗收。各版檔案在 [`old/`](old/README.md)，v1.7／v1.8 仍讀 [`old/v1.6/`](old/v1.6/)：
 
 | 版 | 新增 | 驗證 |
 |---|---|---|

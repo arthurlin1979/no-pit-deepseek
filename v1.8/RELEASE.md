@@ -1,6 +1,6 @@
 # v1.8（2026-12-16）：v1.6 合約＋oMLX 實戰補規則
 
-v1.8 = v1.6 主文（`../v1.6/contract_v16.txt`、`tool_v16.txt`）逐字沿用，追加 7 條規則（`contract_v18.txt`、`tool_v18.txt` 已是完整版）。oMLX 上以 `v1.7` encoder patch 為底，再跑 `omlx/apply_v18_addendum.py` 附加；`check_v18_addendum.py` 應七項全 OK。
+v1.8 = v1.6 主文（`../old/v1.6/contract_v16.txt`、`tool_v16.txt`）逐字沿用，追加 7 條規則（`contract_v18.txt`、`tool_v18.txt` 已是完整版）。oMLX 上以 `v1.7` encoder patch 為底，再跑 `omlx/apply_v18_addendum.py` 附加；`check_v18_addendum.py` 應七項全 OK。
 
 ## 新增規則（為什麼）
 - **State-tracking rule**（HOPS-004）：多步 toggle/換位元逐步展開再驗最終狀態。
