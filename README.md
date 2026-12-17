@@ -40,10 +40,10 @@
 - [變更區塊說明](BLOCKS.md)：本專案對上游的所有修改，含實證狀態。
 - [來源與版本](SOURCES.md)：來源、版本、證據邊界。
 - [第三方聲明](THIRD_PARTY_NOTICES.md)：第三方內容授權範圍。
-- [v1.1.80 版自述](v1.1.80/RELEASE.md)：現行預設版本的故事。
-- [範例設定](v1.1.80/maya-ds4.example.json)：去識別化的設定範本。
-- [補丁](v1.1.80/patches/)：輸出契約與 run script 補丁。
-- [重套工具](v1.1.80/reapply.sh)：更新後一鍵重套。
+- [v1.1.80 版自述](old/v1.1.80/RELEASE.md)：Maya-DS 1017 基線的故事（已移至 `old/`）。
+- [範例設定](old/v1.1.80/maya-ds4.example.json)：去識別化的設定範本。
+- [補丁](old/v1.1.80/patches/)：輸出契約與 run script 補丁。
+- [重套工具](old/v1.1.80/reapply.sh)：更新後一鍵重套。
 - [v1.7 版自述](v1.7/RELEASE.md)：1214＋oMLX 增補的故事。
 - [v1.7 oMLX 設定範本](v1.7/omlx/ds1214-oq25h-settings.example.json)：去識別化的設定範本（無密鑰）。
 - [v1.7 oMLX 工具](v1.7/omlx/)：套用與檢查腳本＋QUICKSTART（含合約 encoder patch `apply_v17_omlx_encoding.py`）。
@@ -59,8 +59,8 @@
 
 ## 最小操作方式
 
-1. 取 `v1.1.80/maya-ds4.example.json`，改模型路徑與 port，存成 `maya-ds4.json`。
-2. 套補丁：`git apply v1.1.80/patches/*.patch`，或跑 `v1.1.80/reapply.sh`。
+1. 取 `old/v1.1.80/maya-ds4.example.json`，改模型路徑與 port，存成 `maya-ds4.json`。
+2. 套補丁：`git apply old/v1.1.80/patches/*.patch`，或跑 `old/v1.1.80/reapply.sh`。
 3. 起服務，打 `/v1/models` 與一次 `chat/completions` 驗收。
 
 ## 上游出處（upstream）

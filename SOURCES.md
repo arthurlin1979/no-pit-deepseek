@@ -35,7 +35,7 @@
 
 ## 版本
 
-- Maya `v1.1.80`（commit `1d0f8c5`），設定範本見 `v1.1.80/`。
+- Maya `v1.1.80`（commit `1d0f8c5`），設定範本見 `old/v1.1.80/`。
 - 模型 `DeepSeek-V4.1-Flash-1017-GGUF` Maya-S。
 - oMLX `0.8.6rc2`（2026-12-13），模型 `Jundot/DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp`（422G；設定範本見 `v1.7/`）。
 

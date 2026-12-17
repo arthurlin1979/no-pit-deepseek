@@ -46,7 +46,7 @@ On the technical side: DeepSeek V4.1 Flash runs on Maya-DS, but the defaults tar
 - [Change blocks](BLOCKS.md)
 - [Sources](SOURCES.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
-- [v1.1.80 notes](v1.1.80/RELEASE.en.md)
+- [v1.1.80 notes](old/v1.1.80/RELEASE.en.md) (Maya-DS 1017 baseline, now under `old/`)
 - [v1.7 notes (1214＋oMLX addendum)](v1.7/RELEASE.md)
 - [v1.7 oMLX settings template](v1.7/omlx/ds1214-oq25h-settings.example.json)
 - [v1.8 notes](v1.8/RELEASE.md): v1.6 contract + 7 oMLX field rules (15-question subset retest and budget test)
