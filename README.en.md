@@ -81,9 +81,21 @@ MIT, see [LICENSE](LICENSE).
 
 - Historical record; not a live guarantee. v1.7 adds the 1214＋oMLX addendum (2026-12-16).
 - Out of scope: private logs, absolute home paths; v1.7 is the first non-Maya engine admitted, by maintainer decision.
-- Siblings: [no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) / [no-pit-glm](https://github.com/arthurlin1979/no-pit-glm) / [no-pit-google-workspace](https://github.com/arthurlin1979/no-pit-google-workspace).
 
 ## Limits
 
 - Sources guide verification; not every entry is an upstream bug.
 - Full live flow not re-run.
+
+## The no-pit family
+
+Sibling "no-pit" open-source repos, cross-linked from every homepage:
+
+| Repo | What it covers |
+|---|---|
+| [no-pit-llm-test-100](https://github.com/arthurlin1979/no-pit-llm-test-100) | LLM agent exam: hard v1.3 (100 items) + easy v0.1 (105 items), scorer and benchmark reports |
+| [no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) | Qwen3.8 output templates (chat template) |
+| [no-pit-qwen4](https://github.com/arthurlin1979/no-pit-qwen4) | Qwen4-35B-A3B output-discipline contract (encoder injection + tool discipline) |
+| [no-pit-glm](https://github.com/arthurlin1979/no-pit-glm) | GLM-5.3-Flash three-layer defense (output discipline + OpenAI-compatible proxy) |
+| [no-pit-deepseek](https://github.com/arthurlin1979/no-pit-deepseek) (this repo) | DeepSeek V4.1 Flash / Maya-DS output contract, slots cache and reapply scripts |
+| [no-pit-google-workspace](https://github.com/arthurlin1979/no-pit-google-workspace) | Google Workspace integration field guide for AI agents |

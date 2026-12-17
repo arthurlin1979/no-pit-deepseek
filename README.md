@@ -83,7 +83,6 @@ MIT，見 [LICENSE](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD
 
 - 歷史記載，未重跑全部流程驗證；僅保證 v1.1.80 在當時環境的行為，v1.7 保證 2026-12-16 Mac Studio 512G＋oMLX 0.8.6rc2 的記載行為。
 - 不屬於本包的東西：私人對話紀錄、家目錄絕對路徑；v1.7 起含 oMLX 1214 增補（Maya-DS 以外第一個收錄的引擎，由維護者決定放寬）。
-- 同系列互連：[no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) ／ [no-pit-glm](https://github.com/arthurlin1979/no-pit-glm) ／ [no-pit-google-workspace](https://github.com/arthurlin1979/no-pit-google-workspace)。
 
 ## 使用限制
 
@@ -106,3 +105,16 @@ MIT，見 [LICENSE](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD
 | v1.6 | 重複讀數先編號再挑（R8T-01 未翻，模型位置感缺失，列為已知限制） | dry-run；R8T-01 仍挂 |
 
 戰績：v0.1 raw 83→102／105（剩 EXT-048 flaky、R8T-01 已知限制、V2-Q022 採樣抖）；v1.2 raw 52→64／100。剩：圖片 3 題（vision 解析度天花板）、tool 深水（R4T 系、R3L、R2L）、code R2C-01／R9C-02。
+
+## no-pit 家族
+
+同系列「不踩坑」開放原始碼 repo，首頁互相連結：
+
+| Repo | 內容 |
+|---|---|
+| [no-pit-llm-test-100](https://github.com/arthurlin1979/no-pit-llm-test-100) | LLM agent 考卷：困難版 v1.3（100 題）＋簡單版 v0.1（105 題）、判分與實測報告 |
+| [no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) | Qwen3.8 系列輸出模板（chat template） |
+| [no-pit-qwen4](https://github.com/arthurlin1979/no-pit-qwen4) | Qwen4-35B-A3B 輸出紀律合約（encoder 注入＋工具紀律） |
+| [no-pit-glm](https://github.com/arthurlin1979/no-pit-glm) | GLM-5.3-Flash 三層防護（輸出紀律＋OpenAI 相容 proxy） |
+| [no-pit-deepseek](https://github.com/arthurlin1979/no-pit-deepseek) （本 repo） | DeepSeek V4.1 Flash／Maya-DS 輸出合約、slots cache 與重套腳本 |
+| [no-pit-google-workspace](https://github.com/arthurlin1979/no-pit-google-workspace) | Google Workspace 整合踩坑指南（AI agent 角度） |
